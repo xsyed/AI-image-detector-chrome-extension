@@ -1,0 +1,122 @@
+/* AI Image Detector - Content Script Styles */
+
+/* Container wrapper for images */
+.ai-detector-container {
+  position: relative !important;
+  display: inline-block;
+}
+
+/* Watermark overlay */
+.ai-detector-watermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.ai-detector-watermark-text {
+  color: rgba(255, 0, 0, 0.4);
+  font-size: 24px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform: rotate(-30deg);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Save button - hidden by default, shown on hover */
+.ai-detector-save-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(0, 122, 255, 0.9) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, visibility 0.2s !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ai-detector-save-btn:hover {
+  background: rgba(0, 100, 220, 1);
+  transform: scale(1.1);
+}
+
+.ai-detector-save-btn.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.ai-detector-save-btn.saving {
+  background: rgba(255, 165, 0, 0.9);
+  cursor: wait;
+}
+
+.ai-detector-save-btn.success {
+  background: rgba(40, 167, 69, 0.9);
+}
+
+.ai-detector-save-btn.error {
+  background: rgba(220, 53, 69, 0.9);
+}
+
+/* Save icon (camera/download) */
+.ai-detector-save-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+/* Tooltip */
+.ai-detector-tooltip {
+  position: absolute;
+  top: -32px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.ai-detector-save-btn:hover .ai-detector-tooltip {
+  opacity: 1;
+}
+
+/* Spinner for saving state */
+.ai-detector-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: ai-detector-spin 0.8s linear infinite;
+}
+
+@keyframes ai-detector-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
